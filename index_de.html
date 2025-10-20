@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrument Fragilität und Komorbiditäten</title>
+    	    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .subtitle {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        .result {
+            color: blue;
+            font-size: 24px;
+			font-style: bold;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+		table {
+            border-collapse: collapse;
+            width: 100%;
+        }
+        td, th {
+            border: 2px solid transparent; /* Invisible border */
+            padding: 1px;
+            text-align: left;
+			vertical-align:top;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="section">
+            <div class="title">Charlson Comorbidity Index (CCI) <button onclick="window.location.href='index.html'">Italiano</button><button onclick="window.location.href='index_de.html'">Deutsch</button></div>
+            <table>
+				<tr>
+					<td><b>Einschlusskriterien</b><br>
+					Das Triage Fragility Tool wird angewendet bei:<br>
+					- Erwachsene ab 18 Jahren<br>
+					- Patient/innen, welche nach der Triage-Beurteilung den Dringlichkeitskodex 5 (blau) und 4 (grün) erhalten
+					</td>
+					<td><b>Ausschlusskriterien</b><br>
+					- Patient/innen, welche unter die Einschlusskriterien des Fast-Track fallen<br>
+					- Patient/innen des Bereiches Gynäkologie/Geburtshilfe und der Traumatologie
+					</td>
+				</tr>
+			</table>
+			<form id="cci-form">
+			    <table>
+                    <tr>
+                        <td><label>Alter:</label></td>
+                        <td>
+                            <input type="radio" name="age" value="0" checked> &lt;50 Jahre<br>                        
+							<input type="radio" name="age" value="1"> 50-59 Jahre                         
+						</td>
+						<td>
+							<input type="radio" name="age" value="2"> 60-69 Jahre<br>
+                            <input type="radio" name="age" value="3"> 70-79 Jahre
+						</td>
+						<td>
+                            <input type="radio" name="age" value="4"> ≥80 Jahre
+                        </td>
+                        
+                    </tr>
+                    <tr>
+						<td><label>Vorhergegangener <br>Herzinfarkt:</label></td>
+                        <td>
+                            <input type="radio" name="mi" value="0" checked> Nein<br>
+                            <input type="radio" name="mi" value="1"> Ja
+                        </td>
+                        <td><label>Chronische <br>Herzinsuffizienz:</label></td>
+                        <td>
+                            <input type="radio" name="chf" value="0" checked> Nein<br>
+                            <input type="radio" name="chf" value="1"> Ja
+                        </td>
+                        <td><label>Periphere arterielle <br>Verschlusskrankheit:</label></td>
+                        <td>
+                            <input type="radio" name="pvd" value="0" checked> Nein<br>
+                            <input type="radio" name="pvd" value="1"> Ja
+                        </td>
+                    </tr>
+                    <tr>
+						<td><label>TIA oder Zerebrovaskuläre <br>Erkrankung:</label></td>
+                        <td>
+                            <input type="radio" name="tia" value="0" checked> Nein<br>
+                            <input type="radio" name="tia" value="1"> Ja
+                        </td>
+                        <td><label>Demenz:</label></td>
+                        <td>
+                            <input type="radio" name="dementia" value="0" checked> Nein<br>
+                            <input type="radio" name="dementia" value="1"> Ja
+                        </td>
+						<td><label>COPD:</label></td>
+                        <td>
+                            <input type="radio" name="copd" value="0" checked> Nein<br>
+                            <input type="radio" name="copd" value="1"> Ja
+                        </td>
+                        
+                    </tr>
+                    <tr>
+						<td><label>Kollagenose:</label></td>
+                        <td>
+                            <input type="radio" name="ctd" value="0" checked> Nein<br>
+                            <input type="radio" name="ctd" value="1"> Ja
+                        </td>
+                        <td><label>Magen- / <br>Zwölffingerdarmgeschwür:</label></td>
+						<td>
+                            <input type="radio" name="pud" value="0" checked> Nein<br>
+                            <input type="radio" name="pud" value="1"> Ja
+                        </td>
+						<td><label>Lebererkrankung:</label></td>						
+                        <td>
+                            <input type="radio" name="liver" value="0" checked> Keine<br>
+                            <input type="radio" name="liver" value="1"> Leichte<br>
+                            <input type="radio" name="liver" value="3"> Moderate bis schwere
+                        </td>
+                    </tr>
+					 <tr>                        
+                        <td><label>Diabetes mellitus:</label></td>
+                        <td>
+                            <input type="radio" name="diabetes" value="0" checked> Nein oder mit Ernährung im Griff<br>
+                            <input type="radio" name="diabetes" value="1"> Ja, ohne Komplikationen behandelt<br>
+                            <input type="radio" name="diabetes" value="2"> Ja, mit Endorganschaden
+                        </td>
+						<td><label>Hemiplegie:</label></td>
+                        <td>
+                            <input type="radio" name="hemiplegia" value="0" checked> Nein<br>
+                            <input type="radio" name="hemiplegia" value="2"> Ja
+                        </td>
+                        <td><label>Chronische <br>Niereninsuffizienz:</label></td>
+                        <td>
+                            <input type="radio" name="ckd" value="0" checked> Nein<br>
+                            <input type="radio" name="ckd" value="2"> Ja
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><label>Tumorerkrankung:</label></td>
+                        <td>
+                            <input type="radio" name="tumor" value="0" checked> Nein<br>
+                            <input type="radio" name="tumor" value="2"> Lokalisiert - solide<br>
+                            <input type="radio" name="tumor" value="6"> Metastasierender
+                        </td>
+                        <td><label>Leukämie:</label></td>
+                        <td>
+                            <input type="radio" name="leukemia" value="0" checked> Nein<br>
+                            <input type="radio" name="leukemia" value="2"> Ja
+                        </td>
+                        <td><label>Lymphom:</label></td>
+                        <td>
+                            <input type="radio" name="lymphoma" value="0" checked> Nein<br>
+                            <input type="radio" name="lymphoma" value="2"> Ja
+                        </td>
+                        <td><label>AIDS:</label></td>
+                        <td>
+                            <input type="radio" name="aids" value="0" checked> Nein<br>
+                            <input type="radio" name="aids" value="6"> Ja
+                        </td>
+                    </tr>
+                </table>
+            </form>
+            
+        </div>
+
+        <div class="section">
+            <div class="title">Voraussichtlicher Hospitalisierung innerhalb von 90 Tagen</div>
+            <form id="logistic-form">
+			<table>
+                    <tr>
+                <td><label>Zugang mit dem <br>Krankenwagen:</label><br></td>
+                <td>
+					<input type="radio" name="arrival" value="0" checked> Nein<br>
+					<input type="radio" name="arrival" value="1"> Ja<br><br>
+				</td>
+				<td><label>Beeinträchtigung der <br>chronischen Motorik:</label><br></td>
+				<td>
+					<input type="radio" name="motor" value="0" checked> Nein<br>
+					<input type="radio" name="motor" value="1"> Verwendet Gehhilfe<br>
+					<input type="radio" name="motor" value="2"> Bettlägerig<br><br>
+				</td>
+				<td><label>Chronisch eingeschränkte <br>kognitive Leistungsfähigkeit:</label><br></td>
+				<td>
+					<input type="radio" name="cognitive" value="0" checked> Nein<br>
+					<input type="radio" name="cognitive" value="1"> Leicht<br>
+					<input type="radio" name="cognitive" value="2"> Starke Einschränkung, <br>welche keine Anamnese zulässt<br><br>
+				</td>
+				</tr>
+				<tr>
+				<td><label>Autonom:</label><br></td>
+				<td>
+					<input type="radio" name="autonomous" value="1"> Nein<br>
+					<input type="radio" name="autonomous" value="0" checked> Ja<br><br>
+				</td>
+				<td><label>Stationäre Aufnahme <br>innerhalb der letzten 90 Tage:</label><br></td>
+				<td>			
+					<input type="radio" name="admission" value="0" checked> Nein<br>
+					<input type="radio" name="admission" value="1"> Ja<br><br>
+				</td>
+				</tr>
+				</table>
+                
+            </form>
+			<table>
+			<tr>
+			<td><p class="result" id="cci-result">CCI: </p>
+			<p class="result" id="logistic-result">Die Wahrscheinlichkeit einer Hospitalisierung innerhalb von 90 Tagen beträgt: </p></td>
+			<td><button type="button" onclick="reloadPage()">Zurücksetzen</button></td>
+			</tr>
+			
+        </div>
+    </div>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const cciForm = document.getElementById('cci-form');
+    const logisticForm = document.getElementById('logistic-form');
+
+    cciForm.addEventListener('change', () => {
+        calculateCCI();
+        calculateProbability();
+    });
+
+    logisticForm.addEventListener('change', () => {
+        calculateProbability();
+    });
+});
+function calculateCCI() {
+    let form = document.getElementById('cci-form');
+    let cci = 0;
+    for (let element of form.elements) {
+        if (element.checked) {
+            cci += parseInt(element.value);
+        }
+    }
+    document.getElementById('cci-result').innerText = `CCI: ${cci}`;
+    return cci;
+}
+
+function calculateProbability() {
+    let cci = calculateCCI();
+    let form = document.getElementById('logistic-form');
+    let beta0 = -5.4435;
+    let betas = [0.3081, 0.8921, 0.7055, 0.6197, 0.5120, 0.9360];
+    let x = [cci, 0, 0, 0, 0, 0]; // Initialize the array with the CCI value
+	
+	formElements = {
+		"arrival": 1,
+		"admission": 5,
+		"autonomous": 4,
+		"motor": 2,
+		"cognitive": 3
+            };
+ 
+            for (let element of form.elements) {
+				if (element.checked) {
+					let index = formElements[element.name];
+						if (index !== undefined) {
+							x[index] = parseInt(element.value);
+                    }
+                }
+            }
+
+    
+    let logit = beta0;
+    for (let i = 0; i < betas.length; i++) {
+        logit += betas[i] * x[i];
+    }
+    let probability = Math.exp(logit) / (1 + Math.exp(logit));
+    document.getElementById('logistic-result').innerText = `Die Wahrscheinlichkeit einer Hospitalisierung innerhalb von 90 Tagen beträgt: ${(probability * 100).toFixed(2)}%`;
+}
+function reloadPage() {
+        location.reload();
+        }
+
+        // Ensure the preset values are set when the page loads
+        window.onload = calculateCCI() + calculateProbability();
+
+</script>
+</body>
+</html>
